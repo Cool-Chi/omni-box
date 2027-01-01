@@ -5,7 +5,7 @@
 
 ## 1. 總覽與資料流
 
-主要情境是手機臨時處理一兩個檔案. 重型工具包可能尚未下載, 因此先以宣告列出操作, 選定後才載入實作. 本文路徑均為規劃, 表格暫指向藍圖定義, 實作時改為實碼符號.
+主要情境是手機臨時處理一兩個檔案. 重型工具包可能尚未下載, 因此先以宣告列出操作, 選定後才載入實作. 空殼與契約已建立, 其餘為規劃.
 
 1. UI 與平台層接收選檔, 拖放或分享, 管理 ScreenState 與匯出.
 2. 純 TS 核心依序經 FileSniffer, Probe, Planner, JobQueue, 透過 PackManager 介面確認本機可用性.
@@ -22,6 +22,8 @@
 
 | 常數 (路徑#符號) | 影響面 |
 | :--- | :--- |
+| `src/storage/names.ts#storage` | 快取, 資料庫, 成品目錄與偏好命名 |
+| `src/pwa/isolation.ts#isolationHeaders` | 開發環境與 SW 隔離標頭 |
 | `docs/INITIAL_PLAN.md#兩跳白名單` | Planner 可用的中繼路徑 |
 | `docs/INITIAL_PLAN.md#縮小設定檔` | 照片尺寸與品質, 影片高度與碼率 |
 | `docs/INITIAL_PLAN.md#一般轉檔預設` | 輸出品質, 幀率與解析度 |

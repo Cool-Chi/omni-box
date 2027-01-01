@@ -24,7 +24,7 @@
 - [ ] **全版次序列化 Draft Release (自訂)**: 所有 `vX.Y.Z` (`v*.*.*`, 含 Patch) 一律走正式發版流程; CI workflow 須設定 `concurrency` (`cancel-in-progress: false`) 序列化防競態; `gh release create` 一律加 `--draft` 建立 GitHub Draft Release, 經人工核對後再發布.
 - [ ] **兩段式推送 (自訂)**: 僅於使用者明確指示發版時, 依「先推 `main`, 再單獨推 `vX.Y.Z` tag」兩段式推送至 `origin`.
 - [ ] **平台專屬檢核**:
-  - **類型 A (Web / PWA, 自訂)**: 執行子路徑 `VITE_BASE_PATH='/omni-box/'` 與預設 `/` 雙重總驗證 (以預設 `/` 收尾); 推送 `v*.*.*` tag 觸發 `GitHub Actions (工作流程待建立)` 全版號部署並以 `--draft` 建立 Draft Release; 完成後於 `GitHub Pages (網址待確認)` 實機驗收載入, 離線快取與核心流程.
+  - **類型 A (Web / PWA, 自訂)**: 執行子路徑 `VITE_BASE_PATH='/omni-box/'` 與根路徑 `/` 雙重總驗證 (以根路徑 `/` 收尾); 推送 `v*.*.*` tag 觸發 `GitHub Actions (工作流程待建立)` 全版號部署並以 `--draft` 建立 Draft Release; 完成後於 `GitHub Pages (網址待確認)` 實機驗收載入, 離線快取與核心流程.
 
 ## SOP 3: 資產與測試樣本驗證
 

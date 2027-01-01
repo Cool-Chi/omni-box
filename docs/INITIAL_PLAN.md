@@ -1,6 +1,6 @@
 # omni-box (跨平台純離線萬能檔案轉換器): 初始架構規劃藍圖
 
-交接日期: 2027-01-01 ・ 階段: 規劃定案, 先完成 Phase 0 地基升級再進 M0 實機風險驗證 (尚未實作)
+交接日期: 2027-01-01 ・ 階段: Phase 0 空殼完成, 待 M0 實機風險驗證
 
 > 執行順序與補充決議見 [決策索引](DECISIONS.md) ADR-006 至 ADR-009. 本文為規劃來源, 技術版本與支援度須在採用前重新查證.
 
@@ -31,7 +31,7 @@
 - 第三方引擎當黑盒依賴, 經 Adapter 隔離.
 - 正式支援與實機驗收: Windows 11 (Chrome, Edge), Android 手機與平板 (Chrome). iOS, Firefox 只靠能力偵測降級, 不做專屬功能.
 
-技術棧 (沿用 PWA 模板): React 19, TypeScript 5.7, **Vite 8**, Tailwind CSS v4, lucide-react, vite-plugin-pwa (`injectManifest`＋`registerType: 'prompt'`), Vitest 3, `scripts/verify-guards.mjs`. 品質管線: `tsc --noEmit && npm run guard && vitest run && vite build`.
+技術棧 (從零建立): React 19, TypeScript 5.7+, **Vite 8**, Tailwind CSS v4, lucide-react, vite-plugin-pwa (`injectManifest`＋`registerType: 'prompt'`), Vitest 3, `scripts/verify-guards.mjs`. 品質管線: `tsc --noEmit && npm run guard && vitest run && vite build`.
 
 ## 2. 決議狀態
 
@@ -40,7 +40,7 @@
 **基礎架構與技術選型**
 - 專案名稱 `omni-box`, 儲存隔離前綴 `omni-box-`.
 - 零後端, GitHub Pages, PWA, 四層架構, Adapter 防腐層.
-- 打包工具升級至 **Vite 8** (Phase 0 完成模板調整).
+- 打包工具升級至 **Vite 8** (Phase 0 完成空殼).
 - SVG 點陣化採用 **`resvg-wasm`**, 所需中文字型直接包進「圖片進階工具包」一起下載.
 - 實機驗收僅 Windows 11 與 Android.
 - Word 轉 PDF 延到 v1.x.

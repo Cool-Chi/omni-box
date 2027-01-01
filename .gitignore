@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.local-plans/
+.env*
+*.local
+*.wasm
+*.woff*
+*.ttf
+*.otf
+desktop.ini
+.fold*_icon_*.ico

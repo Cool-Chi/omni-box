@@ -10,14 +10,14 @@
 
 | 鍵 | 值 |
 | :--- | :--- |
-| `PROJECT_STACK` | 規劃 Web / PWA, React 19, TypeScript 5.7, Vite 8, Tailwind CSS v4, lucide-react, vite-plugin-pwa, Vitest 3 |
+| `PROJECT_STACK` | Web / PWA, React 19, TypeScript 5.7+, Vite 8, Tailwind CSS v4, lucide-react, vite-plugin-pwa, Vitest 3 |
 | `IMMUTABLE_ID` | `omni-box` / `omni-box-` (嚴禁變更) |
 | `ENV_WARNING` | 純前端, GitHub Pages 子路徑, 禁上傳檔案與後端轉檔 |
 | `VERIFY_CMD` | `tsc --noEmit && npm run guard && vitest run && vite build` (總驗證指令: 型別, 守門, 測試與建置) |
 | `GUARD_CMD` | `npm run guard` (靜態守門指令) |
-| `CODE_DIRS` / `TEST_DIRS` | `src/` / `tests/` (規劃) |
+| `CODE_DIRS` / `TEST_DIRS` | `src/` / `tests/` |
 | `READONLY_DIRS` | 無 |
-| `VERSION_FILE_1` | `package.json` (Phase 0 導入) |
+| `VERSION_FILE_1` | `package.json` |
 | `SENSITIVE_SCAN_SCRIPT` | 無 |
 | `AUDIT_REF_SCRIPT` / `RELEASE_SCRIPT` | 無 / 無 |
 
