@@ -7,7 +7,7 @@
 
 ### 簡介
 
-omni-box 規劃讓你在手機或電腦選取檔案, 點選目標格式後直接在瀏覽器轉換. 首次下載所需工具包後即可離線使用, 原檔不會上傳. 目前提供離線空殼, 僅顯示版本與環境狀態, 尚無轉檔功能.
+omni-box 規劃讓你在手機或電腦選取檔案, 點選目標格式後直接在瀏覽器轉換. 首次下載所需工具包後即可離線使用, 原檔不會上傳. 目前提供 [M0 實機驗證頁](https://cool-chi.github.io/omni-box/), 首次部署待推送 main. 測試結果可複製為 Markdown, 尚未提供正式轉檔功能.
 
 ### 核心功能
 
@@ -25,13 +25,13 @@ omni-box 規劃讓你在手機或電腦選取檔案, 點選目標格式後直接
 
 ### 快速開始與開發指令
 
-先讀[專案狀態](PROJECT_STATE.md)與[第一張工單](docs/FOUNDATION_SPEC.md). 在專案根目錄以 Windows PowerShell 執行文件檢查, 假設 assets 與 omni-box 位於同一層.
+先讀[專案狀態](PROJECT_STATE.md)與[M0 規格書](docs/M0_SPEC.md). 在專案根目錄以 Windows PowerShell 執行文件檢查, 假設 assets 與 omni-box 位於同一層.
 
 ```powershell
 powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ..\assets\lint\docs-lint.ps1 -Root . -Profile software-dev -Platform Web -Strict
 ```
 
-使用 Node.js 與 npm 執行 `npm ci`, 再以 `npm run dev` 開啟開發環境. `npm run verify` 依序執行型別, 守門, 測試與正式建置. 接著用 `npm run preview` 在 localhost 驗證 SW. `VITE_BASE_PATH` 預設為 `/omni-box/`, 根路徑部署請指定 `/`.
+使用 Node.js 26 與系統 tar. 先執行 `npm ci` 和 `npm run assets:fetch`, 再以 `npm run dev` 開啟開發環境. `npm run verify` 依序執行型別, 守門, 測試與正式建置. 接著用 `npm run preview` 在 localhost 驗證 SW. `VITE_BASE_PATH` 預設為 `/omni-box/`, 根路徑部署請指定 `/`.
 
 ### 架構與文件索引
 
@@ -50,7 +50,7 @@ powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ..\assets\li
 
 ### Overview
 
-omni-box is a planned offline file converter for phones and desktops. The offline shell reports the version and isolation status. Conversion is pending.
+omni-box is a planned offline file converter for phones and desktops. The [M0 lab](https://cool-chi.github.io/omni-box/) covers six device tests with a Markdown report. Production conversion is pending.
 
 ### Core Features
 
@@ -62,7 +62,7 @@ Acceptance testing will target Chrome and Edge on Windows 11 and Chrome on Andro
 
 ### Quick Start & Development Commands
 
-Run the PowerShell command above to check the documentation. Run `npm ci`, `npm run verify` and `npm run preview` to test the production shell locally. The default base path is `/omni-box/`.
+Run the PowerShell command above to check the documentation. With Node 26 and tar, run `npm ci`, `npm run assets:fetch`, `npm run verify` and `npm run preview` to test the production shell locally. The default base path is `/omni-box/`.
 
 ### Architecture & Documentation Index
 

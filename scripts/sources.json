@@ -1,0 +1,26 @@
+{
+  "pack": "media",
+  "archives": {
+    "core-0.12.10": {
+      "source": "https://registry.npmjs.org/@ffmpeg/core/-/core-0.12.10.tgz",
+      "integrity": "sha512-dzNplnn2Nxle2c2i2rrDhqcB19q9cglCkWnoMTDN9Q9l3PvdjZWd1HfSPjCNWc/p8Q3CT+Es9fWOR0UhAeYQZA==",
+      "license": "GPL-2.0-or-later"
+    },
+    "core-mt-0.12.10": {
+      "source": "https://registry.npmjs.org/@ffmpeg/core-mt/-/core-mt-0.12.10.tgz",
+      "integrity": "sha512-atyRTOpa58bLCIgd6GXBZAXWyWD3AUoQyzxqjvGhp9MuSzdILtOTI62ffLswBsCnLq15lQ8IETHUpm1oe4V9FQ==",
+      "license": "GPL-2.0-or-later",
+      "gitHead": "63ea4ccb6c58e127cc1767f88c508371936178c2"
+    },
+    "core-0.13.0": {
+      "source": "https://registry.npmjs.org/@ffmpeg/core/-/core-0.13.0.tgz",
+      "integrity": "sha512-X1UxYeEXkfL26KLzw6sRw/fOq42rtNDHGyue1sX8gOTGVe5QHTaEgvD7Tu/fgQdoCqONrVHLaV2DZeK8xGJdPQ==",
+      "license": "GPL-2.0-or-later"
+    },
+    "core-mt-0.13.0": {
+      "source": "https://registry.npmjs.org/@ffmpeg/core-mt/-/core-mt-0.13.0.tgz",
+      "integrity": "sha512-NOb/tXzr0fYVAwhXiFnlHgJqA0/2dCkqSDWaYD50hzGQtQZsO1YCBb3nCpluz2eoC4o8xKfAo2RzEB38OIFnYQ==",
+      "license": "GPL-2.0-or-later"
+    }
+  }
+}

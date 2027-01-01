@@ -1,3 +1,4 @@
+import { receive } from './m0/share';
 import { isolationHeaders } from './pwa/isolation';
 import { storage } from './storage/names';
 
@@ -46,9 +47,31 @@ async function serve(url: string) {
 }
 
 self.addEventListener('fetch', event => {
+  if (event.request.method === 'POST' && event.request.url === scope + 'share') {
+    event.respondWith((async () => {
+      try {
+        const item = await receive(event.request, scope);
+        for (const client of await self.clients.matchAll({ type: 'window' })) {
+          if (client.url.startsWith(scope)) client.postMessage(item);
+        }
+        return Response.redirect(scope + '?share=received', 303);
+      } catch {
+        return Response.redirect(scope + '?share=failed', 303);
+      }
+    })());
+    return;
+  }
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  const engineBase = scope + 'm0/';
+  if (url.href.startsWith(engineBase) && !event.request.headers.has('Range')) {
+    event.respondWith((async () => {
+      const engines = await caches.open(storage.engines + ':' + engineBase);
+      return await engines.match(event.request) ?? fetch(event.request);
+    })());
+    return;
+  }
   url.search = '';
   const key = url.href === scope ? index : url.href;
   if (shell.has(key)) event.respondWith(serve(key));

@@ -10,6 +10,7 @@ export default defineConfig(({ mode }) => {
   const base = path.endsWith('/') ? path : path + '/';
   return {
     base,
+    optimizeDeps: { exclude: ['@ffmpeg/core', '@ffmpeg/core-mt'] },
     server: { headers: isolationHeaders },
     plugins: [
       tailwindcss(),
@@ -23,6 +24,20 @@ export default defineConfig(({ mode }) => {
           name: 'omni-box', short_name: 'omni-box', display: 'standalone',
           lang: 'zh-Hant-TW', theme_color: '#ffffff',
           id: base, start_url: base, scope: base,
+          icons: [192, 512].map(size => ({
+            src: 'icon-' + size + '.png', sizes: size + 'x' + size, type: 'image/png',
+          })),
+          share_target: {
+            action: base + 'share', method: 'POST', enctype: 'multipart/form-data',
+            params: { files: [{ name: 'files', accept: ['image/*', 'video/*', 'audio/*', 'application/pdf'] }] },
+          },
+          file_handlers: [{
+            action: base, accept: {
+              'image/jpeg': ['.jpg', '.jpeg'], 'image/png': ['.png'], 'image/webp': ['.webp'],
+              'video/mp4': ['.mp4'], 'video/webm': ['.webm'], 'application/pdf': ['.pdf'],
+            },
+          }],
+          launch_handler: { client_mode: 'focus-existing' },
         },
         injectManifest: {
           rollupFormat: 'iife',

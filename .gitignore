@@ -4,6 +4,7 @@ dist/
 .env*
 *.local
 *.wasm
+public/m0/
 *.woff*
 *.ttf
 *.otf

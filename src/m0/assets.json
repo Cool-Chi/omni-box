@@ -1,0 +1,75 @@
+[
+  {
+    "version": "0.12.10",
+    "core": "core",
+    "dir": "core-0.12.10",
+    "files": [
+      {
+        "name": "ffmpeg-core.js",
+        "bytes": 112059,
+        "sha256": "b266ab5b952555881dd6310663986994a182acb2b7ff25cf10a25f7a37ac2b21"
+      },
+      {
+        "name": "ffmpeg-core.wasm",
+        "bytes": 32232419,
+        "sha256": "9f57947a5bd530d8f00c5b3f2cb2a3492faa7e5d823315342d6a8656d0a6b7b7"
+      }
+    ]
+  },
+  {
+    "version": "0.12.10",
+    "core": "core-mt",
+    "dir": "core-mt-0.12.10",
+    "files": [
+      {
+        "name": "ffmpeg-core.js",
+        "bytes": 129115,
+        "sha256": "62f5f5f468a37861da12c4581c321bb5ca8ba2f7b776377e08dd2ab72de293f9"
+      },
+      {
+        "name": "ffmpeg-core.wasm",
+        "bytes": 32718323,
+        "sha256": "be2c97605366b78f3f13e21b52e81a55a79e1f29c133b03a68ec187b1a2ec41a"
+      },
+      {
+        "name": "ffmpeg-core.worker.js",
+        "bytes": 2213,
+        "sha256": "97322a227c5f3d5ccfd0d0825890a6deeba137106a09b633ca75cadf49ddd2cb"
+      }
+    ]
+  },
+  {
+    "version": "0.13.0",
+    "core": "core",
+    "dir": "core-0.13.0",
+    "files": [
+      {
+        "name": "ffmpeg-core.js",
+        "bytes": 114283,
+        "sha256": "620c14438d1c05ca7dab489417b64fb272218b985921e5ab8b0a725d94117505"
+      },
+      {
+        "name": "ffmpeg-core.wasm",
+        "bytes": 34716119,
+        "sha256": "835a6df221f059011db44c2d3a77bdfc3028518e505e9deb05c380ccc6fd5996"
+      }
+    ]
+  },
+  {
+    "version": "0.13.0",
+    "core": "core-mt",
+    "dir": "core-mt-0.13.0",
+    "files": [
+      {
+        "name": "ffmpeg-core.js",
+        "bytes": 105114,
+        "sha256": "68e0390167180d265c2a796246921b2e59ad3bd816cc2bcd8c029ea8235e3623"
+      },
+      {
+        "name": "ffmpeg-core.wasm",
+        "bytes": 32917582,
+        "sha256": "5e9cae09729465533753dda40d0868c205d547d811c54b5d6a3dee7f566ed8d1"
+      }
+    ]
+  }
+]

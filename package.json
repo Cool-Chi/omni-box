@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "assets:fetch": "node scripts/fetch-assets.mjs",
     "dev": "vite",
     "guard": "node scripts/verify-guards.mjs",
     "test": "vitest run",

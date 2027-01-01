@@ -1,7 +1,27 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
+
+import { createHash } from 'node:crypto';
+import packs from '../src/m0/assets.json' with { type: 'json' };
+
+export { packs };
+export function checkAsset(file, data) {
+  return data.length === file.bytes && createHash('sha256').update(data).digest('hex') === file.sha256;
+}
+
+export function verifyAssets(root) {
+  const paths = new Set();
+  for (const { dir, files } of packs) {
+    for (const file of files) {
+      const path = 'm0/' + dir + '/' + file.name;
+      if (!checkAsset(file, readFileSync(root + '/' + path))) throw Error('Invalid asset: ' + path);
+      paths.add(path);
+    }
+  }
+  return paths;
+}
 
 function files(root) {
   return readdirSync(root, { recursive: true }).map(file => file.replaceAll('\\', '/'));
@@ -76,7 +96,7 @@ export function checkOutput(file, code) {
     const entries = [...code.matchAll(/"url"\s*:\s*"([^"]+)"/g)].map(match => match[1]);
     if (!entries.includes('index.html') || !entries.includes('manifest.webmanifest') ||
         !entries.some(url => url.startsWith('assets/index-')) ||
-        entries.some(url => !/^(index\.html|manifest\.webmanifest|assets\/[\w.-]+\.(js|css))$/.test(url)) ||
+        entries.some(url => !/^(index\.html|manifest\.webmanifest|icon-(?:192|512)\.png|assets\/[\w.-]+\.(js|css))$/.test(url)) ||
         code.includes('__WB_MANIFEST')) return ['invalid shell precache'];
   }
   // React embeds diagnostic links and XML namespaces, neither loads a resource.
@@ -86,9 +106,20 @@ export function checkOutput(file, code) {
     ? [file + ': external resource'] : [];
 }
 
+export function checkEntrances(manifest, base) {
+  const errors = [];
+  if (manifest.share_target?.action !== base + 'share') errors.push('manifest: share_target');
+  if (manifest.file_handlers?.[0]?.action !== base) errors.push('manifest: file_handlers');
+  return errors;
+}
+
 export function verifyOutput(root, base) {
   const errors = [];
+  const assets = verifyAssets(root);
   for (const file of files(root)) {
+    if (assets.has(file)) continue; // Exact upstream bytes, including Emscripten diagnostic links.
+    if (file.startsWith('m0/') && statSync(root + '/' + file).isFile())
+      errors.push(file + ': unlisted asset');
     if (/\.(wasm|woff2?|otf|ttf)$/i.test(file)) errors.push(file + ': unexpected heavy asset');
     if (/\.(html|[cm]?js|css|webmanifest|json|svg)$/i.test(file)) {
       errors.push(...checkOutput(file, readFileSync(root + '/' + file, 'utf8')));
@@ -98,12 +129,17 @@ export function verifyOutput(root, base) {
   for (const key of ['id', 'start_url', 'scope']) {
     if (manifest[key] !== (base ?? manifest.scope)) errors.push('manifest: ' + key);
   }
+  errors.push(...checkEntrances(manifest, base ?? manifest.scope));
+  for (const name of ['NOTICE.txt', 'GPL-2.0.txt', 'icon-192.png', 'icon-512.png']) {
+    if (!existsSync(root + '/' + name)) errors.push('Missing ' + name);
+  }
   if (!existsSync(root + '/sw.js')) errors.push('missing service worker');
   if (errors.length) throw Error(errors.join('\n'));
   console.log('Verified shell output: ' + manifest.scope);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  verifyAssets('public');
   const modules = files('src').filter(file => /\.[cm]?[jt]sx?$/.test(file))
     .map(file => [file, readFileSync('src/' + file, 'utf8')]);
   const errors = checkModules(Object.fromEntries(modules));
