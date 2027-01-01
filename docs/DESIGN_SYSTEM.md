@@ -5,13 +5,15 @@
 
 ## 1. 語意 Token
 
-Phase 0 與 M0 保留原生控制項和量測文字, 不引入美化樣式. M1 才定義溫潤卡片風 (風格 B) 的語意色與間距. 下表暫指規劃依據, 屆時換成實碼指標.
+M0 保留原生控制項和量測文字. M1 採溫潤卡片風, 以松綠主動作, 暖白底與相片紙盒插圖引導選檔. 字型依平台使用系統字型, 色彩與尺寸以實碼為準.
 
 | 語意角色 | 程式碼路徑#符號 |
 | :--- | :--- |
-| 明暗主題 | `docs/INITIAL_PLAN.md#ThemeMode` |
-| 卡片結構 | `docs/INITIAL_PLAN.md#溫潤卡片風` |
-| 結果次要主動作 | `docs/INITIAL_PLAN.md#換一種` |
+| 明暗主題 | `src/ui/app.css` 根元素色彩, `src/ui/controls.tsx#useAppearance` |
+| 卡片結構 | `src/ui/app.css` 的 .card, .columns 與 .single |
+| 結果次要主動作 | `src/ui/Results.tsx#Results` |
+| 按壓, 拖放, 彈窗, 進度與分段選擇 | `src/ui/app.css` 的 prefers-reduced-motion 與各元件樣式 |
+| 雙語介面 | `src/ui/locale.ts#copy` |
 
 ## 2. 字體與動效紀律
 

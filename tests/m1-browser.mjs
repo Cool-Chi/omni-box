@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import assert from 'node:assert/strict';
 import { build, preview } from 'vite';
+import { checkUI } from './ui-browser.mjs';
 
 const base = JSON.parse(readFileSync('dist/manifest.webmanifest')).scope;
 const bundle = await build({
@@ -15,7 +16,8 @@ const server = await preview({
   configFile: false, base, preview: { host: '127.0.0.1', port: 0, open: false },
   plugins: [{ name: 'browser-fixture', configurePreviewServer(server) {
     server.middlewares.use((req, res, next) => {
-      if (req.url === base + 'fixture') return res.writeHead(200, {'Content-Type':'text/html'}).end('<title>fixture</title>');
+      if (req.url === base + 'fixture') return res.writeHead(200, {'Content-Type':'text/html'})
+        .end('<link rel="icon" href="./icon-192.png"><title>fixture</title>');
       const chunk = bundle.output.find(o => base + o.fileName === req.url);
       if (!chunk) return next();
       res.writeHead(200, {'Content-Type':'application/javascript'}).end(chunk.code ?? chunk.source);
@@ -39,8 +41,13 @@ try {
   await once(ws, 'open');
   let id = 0;
   const calls = new Map();
+  const errors = [];
   ws.onmessage = ({data}) => {
     const m = JSON.parse(data);
+    if (m.method === 'Runtime.exceptionThrown' ||
+        (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') ||
+        (m.method === 'Log.entryAdded' && m.params.entry.level === 'error'))
+      errors.push(m.params);
     calls.get(m.id)?.(m.result);
     calls.delete(m.id);
   };
@@ -60,6 +67,8 @@ try {
     }
     throw Error('Timed out: ' + expr);
   }
+  await send('Runtime.enable');
+  await send('Log.enable');
   await send('Page.navigate', {url: url + 'fixture'});
   await until("document.title === 'fixture'");
   const entry = bundle.output.find(o => o.isEntry).fileName;
@@ -74,7 +83,8 @@ try {
     return n;
   })`), 1);
   await send('Page.reload');
-  await until("document.body?.innerText.includes('M0') && !document.body.innerText.includes('上次轉換')");
+  await until("document.readyState === 'complete' && !document.body.innerText.includes('上次轉換') && !!document.querySelector('h1')");
+  assert.equal(await run("!!document.querySelector('input[type=file][multiple]') && !document.body.innerText.includes('M0')"), true);
   assert.equal(await run("document.body.innerText.includes('已收到 1 個檔案')"), false);
   await run(`(() => {
     const form = document.createElement('form');
@@ -90,6 +100,8 @@ try {
   })()`);
   await until("location.search === '?share=received' && document.body?.innerText.includes('已收到 2 個檔案')");
   console.log('PASS Canvas, queue, OPFS, SW share, restart and acknowledgement');
+  await checkUI({run,send,until,url});
+  assert.deepEqual(errors, []);
   await send('Browser.close');
   ws.close();
 } finally {
