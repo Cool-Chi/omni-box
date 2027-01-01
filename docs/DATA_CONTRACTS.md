@@ -3,7 +3,7 @@
 
 > 本檔為持久層, 鍵值, 備份與權限契約單一權威來源; 數值與版號以實碼為準, 遷移歷史不入.
 
-> Phase 0 已同步純型別契約. M0 實測後再凍結. 附錄 A 優先, 共用的 SelectedFile, Offers, EnginePackId 與 PackStatus 由核心定義, UI 重新匯出 (ADR-001).
+> M0 結案已凍結第 5 節核心與 UI 型別契約. M1 沿用既有簽章與狀態, 無須破壞性改寫. 附錄 A 優先, 共用的 SelectedFile, Offers, EnginePackId 與 PackStatus 由核心定義, UI 重新匯出 (ADR-001).
 
 ## 1. 資料庫與遷移
 
@@ -48,6 +48,12 @@
 - Android share_target 與 Windows file_handlers 接收檔案, 暫存待領, 執行中排隊. 只在閒置提示更新 (ADR-005)
 - choose 分 shared 或 per-file. confirm 原因限 download, more-loss, large-file. running 的 cancelPrompt 確認後呼叫 cancelCurrent, 再進 result (ADR-004)
 - buildDiagnostics 僅輸出錯誤代碼, 裝置類型與引擎版本, 禁止檔名與私人資料 (ADR-003)
+
+### M1 待實作
+
+- 手機單檔超過 500 MB, 電腦超過 2 GB 時以 large-file 提醒, 可繼續 (ADR-002)
+- Android launch_handler 優先復用視窗. SW 先暫存分享檔案供重啟後領取, files-added 交接確認後清除 (ADR-005)
+- 跨重啟記錄任務狀態. 若分享中斷任務, 重啟後明確提示使用者並保留已提交成品 (ADR-004, ADR-005)
 
 ## 5. 完整型別對照
 

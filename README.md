@@ -7,7 +7,7 @@
 
 ### 簡介
 
-omni-box 規劃讓你在手機或電腦選取檔案, 點選目標格式後直接在瀏覽器轉換. 首次下載所需工具包後即可離線使用, 原檔不會上傳. 目前提供 [M0 實機驗證頁](https://cool-chi.github.io/omni-box/), 首次部署待推送 main. 測試結果可複製為 Markdown, 尚未提供正式轉檔功能.
+omni-box 規劃讓你在手機或電腦選取檔案, 點選目標格式後直接在瀏覽器轉換. 首次下載所需工具包後即可離線使用, 原檔不會上傳. 目前提供 [M0 實機驗證頁](https://cool-chi.github.io/omni-box/). 測試結果可複製為 Markdown, 尚未提供正式轉檔功能.
 
 ### 核心功能
 
@@ -25,7 +25,7 @@ omni-box 規劃讓你在手機或電腦選取檔案, 點選目標格式後直接
 
 ### 快速開始與開發指令
 
-先讀[專案狀態](PROJECT_STATE.md)與[M0 規格書](docs/M0_SPEC.md). 在專案根目錄以 Windows PowerShell 執行文件檢查, 假設 assets 與 omni-box 位於同一層.
+先讀[專案狀態](PROJECT_STATE.md)與[凍結契約](docs/DATA_CONTRACTS.md). 在專案根目錄以 Windows PowerShell 執行文件檢查, 假設 assets 與 omni-box 位於同一層.
 
 ```powershell
 powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ..\assets\lint\docs-lint.ps1 -Root . -Profile software-dev -Platform Web -Strict
