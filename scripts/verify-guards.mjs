@@ -108,8 +108,16 @@ export function checkOutput(file, code) {
 
 export function checkEntrances(manifest, base) {
   const errors = [];
-  if (manifest.share_target?.action !== base + 'share') errors.push('manifest: share_target');
-  if (manifest.file_handlers?.[0]?.action !== base) errors.push('manifest: file_handlers');
+  const share = manifest.share_target;
+  if (share?.action !== base + 'share' || share.method !== 'POST' || share.enctype !== 'multipart/form-data' ||
+      !share.params?.files?.some(f => f.name === 'files' && f.accept?.includes('image/*')))
+    errors.push('manifest: share_target');
+  const handler = manifest.file_handlers?.[0];
+  if (handler?.action !== base || !['jpg', 'jpeg', 'png', 'webp'].every(ext =>
+    handler.accept?.['image/' + (ext === 'jpg' ? 'jpeg' : ext)]?.includes('.' + ext)))
+    errors.push('manifest: file_handlers');
+  const mode = manifest.launch_handler?.client_mode;
+  if ((Array.isArray(mode) ? mode[0] : mode) !== 'focus-existing') errors.push('manifest: launch_handler');
   return errors;
 }
 

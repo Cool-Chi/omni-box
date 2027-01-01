@@ -1,4 +1,4 @@
-import { receive } from './m0/share';
+import { receive } from './pwa/inbox';
 import { isolationHeaders } from './pwa/isolation';
 import { storage } from './storage/names';
 
@@ -50,9 +50,12 @@ self.addEventListener('fetch', event => {
   if (event.request.method === 'POST' && event.request.url === scope + 'share') {
     event.respondWith((async () => {
       try {
-        const item = await receive(event.request, scope);
-        for (const client of await self.clients.matchAll({ type: 'window' })) {
-          if (client.url.startsWith(scope)) client.postMessage(item);
+        await receive(event.request, scope);
+        // Navigations hand off via redirect or launchQueue. The outgoing page must not acknowledge.
+        if (event.request.mode !== 'navigate') {
+          for (const client of await self.clients.matchAll({ type: 'window' })) {
+            if (client.url.startsWith(scope)) client.postMessage({ type: 'omni-box-share', scope });
+          }
         }
         return Response.redirect(scope + '?share=received', 303);
       } catch {

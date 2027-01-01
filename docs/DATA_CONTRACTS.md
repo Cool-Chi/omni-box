@@ -49,7 +49,7 @@
 - choose 分 shared 或 per-file. confirm 原因限 download, more-loss, large-file. running 的 cancelPrompt 確認後呼叫 cancelCurrent, 再進 result (ADR-004)
 - buildDiagnostics 僅輸出錯誤代碼, 裝置類型與引擎版本, 禁止檔名與私人資料 (ADR-003)
 
-### M1 待實作
+### M1 入口與提醒
 
 - 手機單檔超過 500 MB, 電腦超過 2 GB 時以 large-file 提醒, 可繼續 (ADR-002)
 - Android launch_handler 優先復用視窗. SW 先暫存分享檔案供重啟後領取, files-added 交接確認後清除 (ADR-005)

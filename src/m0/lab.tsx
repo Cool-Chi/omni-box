@@ -143,14 +143,14 @@ async function copy() {
   change();
 }
 function inspect() { return run(2, async () => log(2, await capabilities())); }
-export function startLab() {
+export function startLab(register: typeof listen = listen) {
   for (const i of [0, 1]) {
     try {
       const last = sessionStorage.getItem(marker(i));
       if (last) log(i, last + '\n上次未完成, 可能重載或崩潰, OOM 未確認');
     } catch { /* No recovery marker available. */ }
   }
-  listen(received, () => log(3, '領取失敗'));
+  register(received, () => log(3, '領取失敗'));
   void inspect();
 }
 

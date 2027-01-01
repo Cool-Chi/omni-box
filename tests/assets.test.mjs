@@ -14,6 +14,26 @@ it('checks deployed bytes including same-size corruption', () => {
 
 it('rejects M0 entry points outside the configured scope', async () => {
   const { checkEntrances } = await import('../scripts/verify-guards.mjs');
-  const manifest = { share_target: { action: '/share' }, file_handlers: [{ action: '/' }] };
+  const manifest = {
+    launch_handler: { client_mode: 'focus-existing' },
+    share_target: { action: '/share', method: 'POST', enctype: 'multipart/form-data',
+      params: { files: [{ name: 'files', accept: ['image/*'] }] } },
+    file_handlers: [{ action: '/', accept: {
+      'image/jpeg': ['.jpg','.jpeg'], 'image/png': ['.png'], 'image/webp': ['.webp'],
+    } }],
+  };
+  expect(checkEntrances(manifest, '/')).toEqual([]);
   expect(checkEntrances(manifest, '/omni-box/')).toHaveLength(2);
+});
+
+it('requires launch reuse, multipart sharing and every M1 image association', async () => {
+  const { checkEntrances } = await import('../scripts/verify-guards.mjs');
+  const manifest = {
+    launch_handler: { client_mode: ['navigate-new'] },
+    share_target: { action: '/share', method: 'GET' },
+    file_handlers: [{ action: '/', accept: { 'image/jpeg': ['.jpg'] } }],
+  };
+  expect(checkEntrances(manifest, '/')).toEqual([
+    'manifest: share_target', 'manifest: file_handlers', 'manifest: launch_handler',
+  ]);
 });

@@ -37,7 +37,7 @@ export default defineConfig(({ mode }) => {
               'video/mp4': ['.mp4'], 'video/webm': ['.webm'], 'application/pdf': ['.pdf'],
             },
           }],
-          launch_handler: { client_mode: 'focus-existing' },
+          launch_handler: { client_mode: ['focus-existing', 'navigate-existing'] },
         },
         injectManifest: {
           rollupFormat: 'iife',
